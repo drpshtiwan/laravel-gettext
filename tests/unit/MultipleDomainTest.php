@@ -47,16 +47,11 @@ class MultipleDomainTest extends BaseTestCase
      */
     protected $storagePath;
 
-    public function __construct()
-    {
-        parent::__construct();
-
-        $this->clearFiles();
-    }
-
     protected function setUp(): void
     {
         parent::setUp();
+        
+        $this->clearFiles();
 
         // $testConfig array
         $testConfig = include __DIR__ . '/../config/config.php';

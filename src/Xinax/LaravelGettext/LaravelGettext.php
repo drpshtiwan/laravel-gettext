@@ -1,9 +1,13 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Xinax\LaravelGettext;
 
 use Xinax\LaravelGettext\Composers\LanguageSelector;
 use Xinax\LaravelGettext\Translators\TranslatorInterface;
+use Xinax\LaravelGettext\Exceptions\MissingPhpGettextModuleException;
+use Xinax\LaravelGettext\Exceptions\LocaleNotSupportedException;
 
 class LaravelGettext
 {
@@ -15,8 +19,13 @@ class LaravelGettext
     protected $translator;
     
     /**
+     * @var string
+     */
+    protected $encoding = 'UTF-8';
+    
+    /**
      * @param TranslatorInterface $gettext
-     * @throws Exceptions\MissingPhpGettextModuleException
+     * @throws MissingPhpGettextModuleException
      */
     public function __construct(TranslatorInterface $gettext)
     {
@@ -60,7 +69,7 @@ class LaravelGettext
      *
      * @param string $locale
      * @return $this
-     * @throws Exceptions\LocaleNotSupportedException
+     * @throws LocaleNotSupportedException
      * @throws \Exception
      */
     public function setLocale($locale)
@@ -130,7 +139,7 @@ class LaravelGettext
     /**
      * Translates a message with the current handler
      *
-     * @param $message
+     * @param string $message
      * @return string
      */
     public function translate($message)
@@ -141,9 +150,9 @@ class LaravelGettext
     /**
      * Translates a plural string with the current handler
      *
-     * @param $singular
-     * @param $plural
-     * @param $count
+     * @param string $singular
+     * @param string $plural
+     * @param int $count
      * @return string
      */
     public function translatePlural($singular, $plural, $count)
@@ -186,6 +195,7 @@ class LaravelGettext
     /**
      * Indicates if given locale is supported
      *
+     * @param string $locale
      * @return bool
      */
     public function isLocaleSupported($locale)
