@@ -27,23 +27,18 @@ class LaravelGettextServiceProvider extends ServiceProvider
 
     /**
      * Bootstrap the application events.
-     *
-     * @return void
      */
-    public function boot()
+    public function boot(): void
     {
         $this->publishes([
             __DIR__ . '/../../config/config.php' => config_path('laravel-gettext.php')
         ], 'config');
-
     }
 
     /**
      * Register the service provider.
-     *
-     * @return mixed
      */
-    public function register()
+    public function register(): void
     {
         $configuration = ConfigManager::create();
 
@@ -97,32 +92,24 @@ class LaravelGettextServiceProvider extends ServiceProvider
     /**
      * Register commands
      */
-    protected function registerCommands()
+    protected function registerCommands(): void
     {
-        // Package commands
-        $this->app->bind('xinax::gettext.create', function ($app) {
-            return new Commands\GettextCreate();
-        });
-
-        $this->app->bind('xinax::gettext.update', function ($app) {
-            return new Commands\GettextUpdate();
-        });
-
         $this->commands([
-            'xinax::gettext.create',
-            'xinax::gettext.update',
+            Commands\GettextCreate::class,
+            Commands\GettextUpdate::class,
         ]);
     }
 
     /**
-     * Get the services
+     * Get the services provided by the provider.
      *
-     * @return array
+     * @return array<int, class-string|string>
      */
-    public function provides()
+    public function provides(): array
     {
         return [
-            'laravel-gettext'
+            'laravel-gettext',
+            LaravelGettext::class,
         ];
     }
 }
